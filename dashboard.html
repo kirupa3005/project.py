@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDS Dashboard</title>
+    <link rel="stylesheet" href="{% static 'analysisapp/css/style.css' %}">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="container nav-inner">
+            <a href="{% url 'home' %}" class="brand">PDS Analysis</a>
+            <div class="nav-actions">
+                <a href="{% url 'load_data' %}" class="btn primary">Reload Sample Data</a>
+                <a href="{% url 'home' %}" class="btn secondary">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if data_loaded %}
+            <section class="grid two">
+                <div class="card">
+                    <h2>Top 5 States with Highest Distribution</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>Total Food (Tonnes)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in top_states %}
+                                <tr>
+                                    <td>{{ item.state }}</td>
+                                    <td>{{ item.food_allocated_tonnes|floatformat:2 }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Summary Conclusions</h2>
+                    <ul>
+                        {% for point in summary_points %}
+                            <li>{{ point }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>State-wise Bar Chart</h2>
+                {{ bar_chart|safe }}
+            </section>
+
+            <section class="card">
+                <h2>Trend Line Chart</h2>
+                {{ line_chart|safe }}
+            </section>
+
+            <section class="card">
+                <h2>Distribution Share Pie Chart</h2>
+                {{ pie_chart|safe }}
+            </section>
+
+            <section class="grid two">
+                <div class="card">
+                    <h2>Correlation Analysis</h2>
+                    <p><strong>Food vs Population Correlation:</strong> {{ correlations.food_population_corr }}</p>
+                    <p><strong>Food vs Poverty Correlation:</strong> {{ correlations.food_poverty_corr }}</p>
+                    <img
+                        src="data:image/png;base64,{{ correlation_plot }}"
+                        alt="Correlation plots"
+                        class="correlation-image"
+                    >
+                </div>
+
+                <div class="card">
+                    <h2>Inefficiency Insights</h2>
+                    <ul>
+                        {% for insight in inefficiency_data.insights %}
+                            <li>{{ insight }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+
+            <section class="grid two">
+                <div class="card">
+                    <h2>Under-supplied Regions</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>District</th>
+                                <th>Food Per Capita</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in inefficiency_data.under_supplied %}
+                                <tr>
+                                    <td>{{ item.state }}</td>
+                                    <td>{{ item.district }}</td>
+                                    <td>{{ item.food_per_capita|floatformat:6 }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Over-supplied Regions</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>District</th>
+                                <th>Food Per Capita</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in inefficiency_data.over_supplied %}
+                                <tr>
+                                    <td>{{ item.state }}</td>
+                                    <td>{{ item.district }}</td>
+                                    <td>{{ item.food_per_capita|floatformat:6 }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Allocation vs Consumption Mismatch</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>District</th>
+                            <th>Gap (Tonnes)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in inefficiency_data.mismatch_regions %}
+                            <tr>
+                                <td>{{ item.state }}</td>
+                                <td>{{ item.district }}</td>
+                                <td>{{ item.allocation_consumption_gap|floatformat:2 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <h2>District-wise Comparison</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>District</th>
+                            <th>Total Food (Tonnes)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in districtwise_data %}
+                            <tr>
+                                <td>{{ item.state }}</td>
+                                <td>{{ item.district }}</td>
+                                <td>{{ item.food_allocated_tonnes|floatformat:2 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% else %}
+            <section class="card empty-state">
+                <h2>Dashboard is ready</h2>
+                <p>Load the sample CSV into MongoDB to see charts, tables, and insights.</p>
+                <a href="{% url 'load_data' %}" class="btn primary">Load Sample Data</a>
+            </section>
+        {% endif %}
+    </main>
+
+    <script src="{% static 'analysisapp/js/main.js' %}"></script>
+</body>
+</html>

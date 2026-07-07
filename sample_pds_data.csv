@@ -1,0 +1,19 @@
+state,district,year,month,food_allocated_tonnes,food_consumed_tonnes,population,poverty_rate
+Tamil Nadu,Chennai,2024,1,5400,5200,7100000,11.3
+Tamil Nadu,Madurai,2024,1,3100,2890,3200000,16.2
+Karnataka,Bengaluru Urban,2024,1,6200,6010,9600000,12.5
+Karnataka,Mysuru,2024,1,2600,2400,3100000,17.8
+Maharashtra,Mumbai,2024,1,6900,6500,12400000,14.4
+Maharashtra,Nagpur,2024,1,2800,2500,2900000,18.1
+Tamil Nadu,Chennai,2024,2,5500,5300,7100000,11.3
+Tamil Nadu,Madurai,2024,2,3200,,3200000,16.2
+Karnataka,Bengaluru Urban,2024,2,6400,6150,9600000,12.5
+Karnataka,Mysuru,2024,2,2550,2380,3100000,17.8
+Maharashtra,Mumbai,2024,2,7000,6650,12400000,14.4
+Maharashtra,Nagpur,2024,2,2950,2610,2900000,
+Tamil Nadu,Chennai,2024,3,5650,5400,7100000,11.3
+Tamil Nadu,Madurai,2024,3,3000,2810,3200000,16.2
+Karnataka,Bengaluru Urban,2024,3,6500,6290,9600000,12.5
+Karnataka,Mysuru,2024,3,2500,2320,3100000,17.8
+Maharashtra,Mumbai,2024,3,7150,6700,12400000,14.4
+Maharashtra,Nagpur,2024,3,3050,2680,2900000,18.1

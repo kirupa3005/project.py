@@ -1,0 +1,6 @@
+Django==4.2.16
+pymongo==4.11.1
+pandas==2.2.3
+numpy==1.26.4
+matplotlib==3.9.2
+plotly==5.24.1

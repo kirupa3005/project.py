@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Distribution and PDS Analysis</title>
+    <link rel="stylesheet" href="{% static 'analysisapp/css/style.css' %}">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <h1>Food Distribution and Public Distribution System (PDS) Analysis</h1>
+            <p>
+                A beginner-friendly Django project that uses Pandas, NumPy, MongoDB,
+                Matplotlib, and Plotly to analyze food distribution data.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'load_data' %}" class="btn primary">Load Sample Data</a>
+                <a href="{% url 'dashboard' %}" class="btn secondary">Open Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>What this project shows</h2>
+            <ul>
+                <li>State-wise total food distribution</li>
+                <li>District-wise comparison of food allocation</li>
+                <li>Per capita food distribution</li>
+                <li>Time-based distribution trends</li>
+                <li>Correlation between food distribution, population, and poverty rate</li>
+                <li>Simple inefficiency detection for under-supplied and over-supplied regions</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Project workflow</h2>
+            <ol>
+                <li>Load the CSV dataset using Pandas.</li>
+                <li>Clean missing values and create derived columns.</li>
+                <li>Store processed records in MongoDB with <code>pymongo</code>.</li>
+                <li>Read the processed data and show charts and insights in Django templates.</li>
+            </ol>
+        </section>
+    </main>
+
+    <script src="{% static 'analysisapp/js/main.js' %}"></script>
+</body>
+</html>
